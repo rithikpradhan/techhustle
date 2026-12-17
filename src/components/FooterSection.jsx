@@ -1,9 +1,20 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { SITE_INFO } from "@/data/siteContent";
+
+const STATIC_MASK_PATH = "M0,0 L1440,0 L1440,98 Q720,-8 0,98 Z";
+const STATIC_CURVE_PATH = "M0,98 Q720,-8 1440,98";
 
 function FooterLogoMark() {
   return (
@@ -23,16 +34,63 @@ function FooterLogoMark() {
   );
 }
 
-function GiantScanlineWordmark() {
+function GiantScanlineWordmark({
+  letterSpacing,
+  prefersReducedMotion,
+  onStartProject,
+}) {
+  const svgRef = useRef(null);
+  const pointerX = useMotionValue(720);
+  const pointerY = useMotionValue(125);
+  const spotVisible = useMotionValue(0);
+
+  const smoothX = useSpring(pointerX, { stiffness: 260, damping: 28, mass: 0.3 });
+  const smoothY = useSpring(pointerY, { stiffness: 260, damping: 28, mass: 0.3 });
+  const smoothSpot = useSpring(spotVisible, { stiffness: 200, damping: 24 });
+
+  const handlePointerMove = (e) => {
+    if (prefersReducedMotion || !svgRef.current) return;
+    const rect = svgRef.current.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    pointerX.set(((e.clientX - rect.left) / rect.width) * 1440);
+    pointerY.set(((e.clientY - rect.top) / rect.height) * 250);
+    spotVisible.set(1);
+  };
+
+  const wordmarkStyle = {
+    fontFamily: "var(--font-nohemi), Nohemi, sans-serif",
+    fontWeight: 700,
+    fontSize: "238px",
+    letterSpacing: prefersReducedMotion ? "-0.045em" : letterSpacing,
+  };
+
   return (
-    <div aria-hidden="true" className="w-full overflow-hidden select-none pt-10 sm:pt-14">
+    <button
+      type="button"
+      onClick={() => onStartProject?.("Start a Project")}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => spotVisible.set(0)}
+      aria-label="Tech Hustle — Start a project"
+      className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl pt-10 text-left select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:pt-14"
+    >
+      {/* Subtle floating client call-to-action pill revealed on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-3 z-10 inline-flex -translate-x-1/2 translate-y-1 items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3.5 py-1 text-[11px] font-medium tracking-wide text-white opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:top-4"
+      >
+        <span>Have a project in mind? Let&apos;s build together</span>
+        <span className="text-[#fbe6c2]">↗</span>
+      </span>
+
       <svg
+        ref={svgRef}
         viewBox="0 0 1440 250"
         preserveAspectRatio="xMidYMax meet"
-        className="block w-full h-auto"
+        aria-hidden="true"
+        className="block h-auto w-full"
       >
         <defs>
-          {/* Horizontal scanlines progressively thinning toward the bottom like the reference */}
+          {/* Horizontal scanlines progressively thinning toward the bottom */}
           <mask id="ths-scanline-mask">
             <rect x="0" y="0" width="1440" height="118" fill="white" />
             {Array.from({ length: 22 }).map((_, idx) => {
@@ -50,33 +108,164 @@ function GiantScanlineWordmark() {
               );
             })}
           </mask>
+
+          {/* Soft periodic diagonal light sweep across the letters */}
+          <linearGradient
+            id="ths-ambient-sweep"
+            gradientUnits="userSpaceOnUse"
+            x1="-500"
+            y1="0"
+            x2="0"
+            y2="180"
+          >
+            <stop offset="0%" stopColor="rgba(255, 255, 255, 0)" />
+            <stop offset="50%" stopColor="rgba(255, 248, 232, 0.44)" />
+            <stop offset="100%" stopColor="rgba(255, 255, 255, 0)" />
+            {!prefersReducedMotion && (
+              <>
+                <animate
+                  attributeName="x1"
+                  values="-650; 1550; 1550"
+                  keyTimes="0; 0.62; 1"
+                  dur="5.2s"
+                  repeatCount="indefinite"
+                />
+                <animate
+                  attributeName="x2"
+                  values="-150; 2050; 2050"
+                  keyTimes="0; 0.62; 1"
+                  dur="5.2s"
+                  repeatCount="indefinite"
+                />
+              </>
+            )}
+          </linearGradient>
+
+          {/* Radial falloff for interactive cursor spotlight */}
+          <radialGradient id="ths-cursor-falloff">
+            <stop offset="0%" stopColor="white" stopOpacity="0.92" />
+            <stop offset="48%" stopColor="white" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+
+          <mask
+            id="ths-cursor-mask"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="1440"
+            height="250"
+          >
+            <rect x="0" y="0" width="1440" height="250" fill="black" />
+            <motion.circle
+              cx={smoothX}
+              cy={smoothY}
+              r="240"
+              fill="url(#ths-cursor-falloff)"
+              style={{ opacity: smoothSpot }}
+            />
+          </mask>
         </defs>
 
-        <text
-          x="50%"
-          y="218"
-          textAnchor="middle"
-          fill="rgba(255, 255, 255, 0.22)"
-          mask="url(#ths-scanline-mask)"
-          style={{
-            fontFamily: "var(--font-nohemi), Nohemi, sans-serif",
-            fontWeight: 700,
-            fontSize: "238px",
-            letterSpacing: "-0.045em",
-          }}
-        >
-          Tech Hustle
-        </text>
+        <g mask="url(#ths-scanline-mask)">
+          {/* Base architectural scanline wordmark */}
+          <motion.text
+            x="50%"
+            y="218"
+            textAnchor="middle"
+            fill="rgba(255, 255, 255, 0.21)"
+            style={wordmarkStyle}
+          >
+            Tech Hustle
+          </motion.text>
+
+          {/* Travelling warm light shimmer inside the wordmark */}
+          <motion.text
+            x="50%"
+            y="218"
+            textAnchor="middle"
+            fill="url(#ths-ambient-sweep)"
+            style={wordmarkStyle}
+          >
+            Tech Hustle
+          </motion.text>
+
+          {/* Cursor-tracked glowing highlight revealing crisp illuminated edges */}
+          {!prefersReducedMotion && (
+            <g mask="url(#ths-cursor-mask)">
+              <motion.text
+                x="50%"
+                y="218"
+                textAnchor="middle"
+                fill="rgba(255, 252, 245, 0.88)"
+                stroke="rgba(255, 255, 255, 0.65)"
+                strokeWidth="1.25"
+                style={wordmarkStyle}
+              >
+                Tech Hustle
+              </motion.text>
+            </g>
+          )}
+        </g>
       </svg>
-    </div>
+    </button>
   );
 }
 
 export default function FooterSection({ onOpenEnquiry }) {
+  const footerRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ["start end", "end end"],
+  });
+
+  // Buttery Lenis-like momentum spring across the full footer scroll
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 22,
+    mass: 0.55,
+  });
+
+  // Clean symmetrical arch morph: flat horizon (108) -> signature arch (98 / -8)
+  const maskPath = useTransform(smoothProgress, (p) => {
+    const t = Math.min(Math.max(p, 0), 1);
+    const eased = 1 - Math.pow(1 - t, 2);
+    const edgeY = 108 - eased * 10;
+    const ctrlY = 108 - eased * 116;
+    return `M0,0 L1440,0 L1440,${edgeY.toFixed(1)} Q720,${ctrlY.toFixed(1)} 0,${edgeY.toFixed(1)} Z`;
+  });
+
+  const rimCurvePath = useTransform(smoothProgress, (p) => {
+    const t = Math.min(Math.max(p, 0), 1);
+    const eased = 1 - Math.pow(1 - t, 2);
+    const edgeY = 108 - eased * 10;
+    const ctrlY = 108 - eased * 116;
+    return `M0,${edgeY.toFixed(1)} Q720,${ctrlY.toFixed(1)} 1440,${edgeY.toFixed(1)}`;
+  });
+
+  // Curtain uncover effect: footer interior glides out from behind the curved cream mask
+  const contentY = useTransform(smoothProgress, [0, 1], [-72, 0]);
+  const contentScale = useTransform(smoothProgress, [0, 1], [0.96, 1]);
+  const contentOpacity = useTransform(smoothProgress, [0.05, 0.75], [0.25, 1], {
+    clamp: true,
+  });
+
+  // Deeper parallax + expanding tracking for the monumental scanline wordmark
+  const wordmarkY = useTransform(smoothProgress, [0, 1], [44, 0]);
+  const wordmarkOpacity = useTransform(smoothProgress, [0.15, 0.95], [0.35, 1], {
+    clamp: true,
+  });
+  const wordmarkTracking = useTransform(
+    smoothProgress,
+    [0, 1],
+    ["-0.075em", "-0.045em"]
+  );
 
   return (
     <footer
+      ref={footerRef}
       id="contact"
       className="relative overflow-hidden pt-28 pb-7 text-white sm:pt-36"
       style={{
@@ -84,22 +273,22 @@ export default function FooterSection({ onOpenEnquiry }) {
           "radial-gradient(82% 105% at 50% 88%, #ffa726 0%, #f57c00 45%, #dd5b00 84%, #c64b00 100%)",
       }}
     >
-      {/* Smooth curved arch transitioning cleanly from the #f7efe5 cream team section */}
+      {/* Clean single curved arch transitioning from #f7efe5 cream, morphing smoothly on scroll */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 w-full leading-none"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 w-full leading-none"
       >
         <svg
           viewBox="0 0 1440 110"
           preserveAspectRatio="none"
           className="block h-14 w-full sm:h-20 lg:h-24"
         >
-          <path
-            d="M0,0 L1440,0 L1440,98 Q720,-8 0,98 Z"
+          <motion.path
+            d={prefersReducedMotion ? STATIC_MASK_PATH : maskPath}
             fill="#f7efe5"
           />
-          <path
-            d="M0,98 Q720,-8 1440,98"
+          <motion.path
+            d={prefersReducedMotion ? STATIC_CURVE_PATH : rimCurvePath}
             fill="none"
             stroke="rgba(255, 255, 255, 0.35)"
             strokeWidth="2"
@@ -108,11 +297,12 @@ export default function FooterSection({ onOpenEnquiry }) {
       </div>
 
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
-        className="relative z-20 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12"
+        style={
+          prefersReducedMotion
+            ? undefined
+            : { y: contentY, scale: contentScale, opacity: contentOpacity }
+        }
+        className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12"
       >
         {/* Top Row: Left Brand + Global Tag | Right 5 Structured Columns */}
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
@@ -337,8 +527,20 @@ export default function FooterSection({ onOpenEnquiry }) {
           </div>
         </div>
 
-        {/* Monumental Full-Width Scanline Brand Wordmark */}
-        <GiantScanlineWordmark />
+        {/* Monumental Full-Width Interactive Scanline Brand Wordmark */}
+        <motion.div
+          style={
+            prefersReducedMotion
+              ? undefined
+              : { y: wordmarkY, opacity: wordmarkOpacity }
+          }
+        >
+          <GiantScanlineWordmark
+            letterSpacing={wordmarkTracking}
+            prefersReducedMotion={prefersReducedMotion}
+            onStartProject={onOpenEnquiry}
+          />
+        </motion.div>
 
         {/* Bottom Micro Legal Row */}
         <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-5 text-[11px] text-white/75 sm:flex-row">

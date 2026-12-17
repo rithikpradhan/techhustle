@@ -11,10 +11,10 @@ function BrandMark({ isScrolled }) {
     <Link
       href="/"
       aria-label={SITE_INFO.name}
-      className={`group inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full transition focus:outline-none focus-visible:ring-2 ${
+      className={`group pointer-events-auto inline-flex shrink-0 items-center justify-center justify-self-start overflow-hidden rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 ${
         isScrolled
-          ? "bg-transparent px-2 py-1 focus-visible:ring-[#ff5a1f]"
-          : "bg-white px-3.5 py-1.5 shadow-[0_4px_14px_rgba(120,45,0,0.16)] focus-visible:ring-white"
+          ? "border border-[#e5ddd6]/85 bg-white/95 px-4 py-1.5 shadow-[0_8px_22px_-6px_rgba(20,20,20,0.12)] backdrop-blur-md focus-visible:ring-[#ff5a1f]"
+          : "bg-white px-4 py-1.5 shadow-[0_6px_18px_rgba(120,45,0,0.18)] focus-visible:ring-white"
       }`}
     >
       <Image
@@ -29,12 +29,18 @@ function BrandMark({ isScrolled }) {
   );
 }
 
-export default function HeaderNav({ onOpenEnquiry, onSelectService }) {
+export default function HeaderNav({
+  onOpenEnquiry,
+  onSelectService,
+  lightHero = false,
+}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [hoveredHref, setHoveredHref] = useState(null);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+
+  const isLightSurface = isScrolled || lightHero;
 
   useEffect(() => {
     const onScroll = () => {
@@ -46,23 +52,21 @@ export default function HeaderNav({ onOpenEnquiry, onSelectService }) {
   }, []);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-4 z-40 px-4 sm:px-6">
-      <div className="mx-auto max-w-5xl">
-        <div
-          className={`pointer-events-auto flex items-center justify-between gap-3 rounded-full border px-2 py-1.5 backdrop-blur-xl transition-all duration-300 sm:gap-4 sm:px-3 ${
-            isScrolled
-              ? "border-[#e5ddd6]/90 bg-white/92 text-[#141414] shadow-[0_14px_38px_-10px_rgba(20,20,20,0.14)]"
-              : "border-white/30 bg-white/15 text-white shadow-[0_12px_34px_-10px_rgba(120,45,0,0.22)]"
-          }`}
-        >
-          {/* Left: Compact Brand Lockup */}
-          <BrandMark isScrolled={isScrolled} />
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-40 px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1320px]">
+        <div className="flex items-center justify-between gap-3 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
+          {/* Left: Standalone Brand Lockup */}
+          <BrandMark isScrolled={isLightSurface} />
 
-          {/* Center: Clean Horizontal Pill Links */}
+          {/* Center: Dedicated Floating Pill Navigation */}
           <nav
             aria-label="Primary Navigation"
             onMouseLeave={() => setHoveredHref(null)}
-            className="hidden items-center gap-1 md:flex"
+            className={`pointer-events-auto hidden items-center gap-0.5 justify-self-center rounded-full border px-2 py-1.5 backdrop-blur-xl transition-all duration-300 md:flex ${
+              isLightSurface
+                ? "border-[#e2dde6]/90 bg-[#f1eff5]/92 text-[#141414] shadow-[0_10px_28px_-8px_rgba(20,20,20,0.12)]"
+                : "border-white/30 bg-white/18 text-white shadow-[0_10px_28px_-8px_rgba(120,45,0,0.2)]"
+            }`}
           >
             {NAV_LINKS.map((item) => {
               const isServices = item.hasDropdown;
@@ -82,9 +86,9 @@ export default function HeaderNav({ onOpenEnquiry, onSelectService }) {
                     <Link
                       href={item.href}
                       onClick={() => setServicesOpen(false)}
-                      className={`relative z-10 inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
-                        isScrolled
-                          ? "text-[#27272a] hover:text-[#141414]"
+                      className={`relative z-10 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[14.5px] font-medium transition-colors lg:px-5 lg:text-[15px] ${
+                        isLightSurface
+                          ? "text-[#1e2430] hover:text-[#0b132b]"
                           : "text-white/95 hover:text-white"
                       }`}
                     >
@@ -93,14 +97,14 @@ export default function HeaderNav({ onOpenEnquiry, onSelectService }) {
                           layoutId="navPillHover"
                           transition={{ type: "spring", stiffness: 360, damping: 28 }}
                           className={`absolute inset-0 -z-10 rounded-full ${
-                            isScrolled ? "bg-[#f5efea]" : "bg-white/20"
+                            isLightSurface ? "bg-white/90 shadow-xs" : "bg-white/22"
                           }`}
                         />
                       )}
                       <span>{item.label}</span>
                       <svg
-                        width="10"
-                        height="10"
+                        width="11"
+                        height="11"
                         viewBox="0 0 10 10"
                         fill="none"
                         aria-hidden="true"
@@ -111,7 +115,7 @@ export default function HeaderNav({ onOpenEnquiry, onSelectService }) {
                         <path
                           d="M2.5 3.75L5 6.25L7.5 3.75"
                           stroke="currentColor"
-                          strokeWidth="1.35"
+                          strokeWidth="1.45"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         />
@@ -140,10 +144,10 @@ export default function HeaderNav({ onOpenEnquiry, onSelectService }) {
                                 {svc.number}
                               </span>
                               <span>
-                                <span className="block text-xs font-semibold text-[#141414]">
+                                <span className="block text-[13px] font-semibold text-[#141414]">
                                   {svc.title}
                                 </span>
-                                <span className="line-clamp-1 block text-[11px] text-[#78716c]">
+                                <span className="line-clamp-1 block text-xs text-[#78716c]">
                                   {svc.summary}
                                 </span>
                               </span>
@@ -161,9 +165,9 @@ export default function HeaderNav({ onOpenEnquiry, onSelectService }) {
                   key={item.href}
                   href={item.href}
                   onMouseEnter={() => setHoveredHref(item.href)}
-                  className={`relative z-10 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
-                    isScrolled
-                      ? "text-[#27272a] hover:text-[#141414]"
+                  className={`relative z-10 rounded-full px-4 py-1.5 text-[14.5px] font-medium transition-colors lg:px-5 lg:text-[15px] ${
+                    isLightSurface
+                      ? "text-[#1e2430] hover:text-[#0b132b]"
                       : "text-white/95 hover:text-white"
                   }`}
                 >
@@ -172,7 +176,7 @@ export default function HeaderNav({ onOpenEnquiry, onSelectService }) {
                       layoutId="navPillHover"
                       transition={{ type: "spring", stiffness: 360, damping: 28 }}
                       className={`absolute inset-0 -z-10 rounded-full ${
-                        isScrolled ? "bg-[#f5efea]" : "bg-white/20"
+                        isLightSurface ? "bg-white/90 shadow-xs" : "bg-white/22"
                       }`}
                     />
                   )}
@@ -182,18 +186,18 @@ export default function HeaderNav({ onOpenEnquiry, onSelectService }) {
             })}
           </nav>
 
-          {/* Right: Primary Pill CTA + Mobile Toggle */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Right: Single Action Pill + Mobile Toggle */}
+          <div className="pointer-events-auto flex items-center gap-2 justify-self-end">
             <button
               type="button"
               onClick={() => onOpenEnquiry?.()}
-              className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition-all duration-200 sm:px-5 sm:py-2 sm:text-[13px] ${
-                isScrolled
-                  ? "bg-[#ff5a1f] text-white shadow-[0_6px_18px_rgba(255,90,31,0.3)] hover:bg-[#e84e16]"
-                  : "bg-white text-[#d95a00] shadow-sm hover:bg-[#fbe6c2]"
+              className={`whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium transition-all duration-200 sm:px-5 sm:py-2 sm:text-[14.5px] lg:text-[15px] ${
+                isLightSurface
+                  ? "bg-gradient-to-b from-[#232b3d] to-[#0b132b] text-white shadow-[0_8px_22px_-4px_rgba(11,19,43,0.38)] hover:from-[#2d374e] hover:to-[#132042]"
+                  : "bg-gradient-to-b from-[#1f293d] to-[#0b132b] text-white shadow-[0_8px_22px_-4px_rgba(11,19,43,0.34)] hover:from-[#2b3752] hover:to-[#132042]"
               }`}
             >
-              Start Project <span aria-hidden="true">↗</span>
+              Start Project
             </button>
 
             <button
@@ -202,9 +206,9 @@ export default function HeaderNav({ onOpenEnquiry, onSelectService }) {
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
               className={`flex h-9 w-9 items-center justify-center rounded-full border transition md:hidden ${
-                isScrolled
-                  ? "border-[#e5ddd6] bg-[#f7efe5] text-[#141414]"
-                  : "border-white/30 bg-white/15 text-white"
+                isLightSurface
+                  ? "border-[#e5ddd6] bg-white/95 text-[#141414] shadow-xs"
+                  : "border-white/35 bg-white/15 text-white backdrop-blur-md"
               }`}
             >
               {mobileOpen ? (
@@ -249,7 +253,7 @@ export default function HeaderNav({ onOpenEnquiry, onSelectService }) {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-xl border border-[#efe7df] bg-[#faf6f2] px-3.5 py-2.5 text-sm font-medium text-[#141414] transition hover:border-[#ff5a1f]/45 hover:bg-[#f7efe5]"
+                    className="rounded-xl border border-[#efe7df] bg-[#faf6f2] px-3.5 py-2.5 text-[15px] font-medium text-[#141414] transition hover:border-[#ff5a1f]/45 hover:bg-[#f7efe5]"
                   >
                     {link.label}
                   </Link>

@@ -58,7 +58,7 @@ export default function HeroTechLeft({ pointerOffset, reducedMotion }) {
         className="relative w-[290px] lg:w-[325px]"
       >
         {/* Laptop Lid / Bezel */}
-        <div className="rounded-t-2xl border border-white/60 bg-gradient-to-b from-[#fffaf5]/95 to-[#f3e5d8]/90 p-2 shadow-[0_28px_60px_-14px_rgba(110,42,0,0.42)] backdrop-blur-xl">
+        <div className="rounded-t-2xl border border-[#e6d6c7] bg-gradient-to-b from-white to-[#f6eadf] p-2 shadow-[0_28px_60px_-14px_rgba(140,80,40,0.2)] backdrop-blur-xl">
           {/* Top camera notch dot */}
           <div className="mb-1.5 flex items-center justify-center">
             <span className="h-1 w-1 rounded-full bg-slate-400/70" />
@@ -158,7 +158,7 @@ export default function HeroTechLeft({ pointerOffset, reducedMotion }) {
         <motion.div
           animate={reducedMotion ? undefined : { y: [0, 6, 0] }}
           transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -right-4 -top-5 rounded-xl border border-white/50 bg-white/90 px-3 py-1.5 text-[#18181b] shadow-xl backdrop-blur-md"
+          className="absolute -right-4 -top-5 rounded-xl border border-[#ead9ca] bg-white/95 px-3 py-1.5 text-[#18181b] shadow-[0_12px_28px_-6px_rgba(120,70,35,0.18)] backdrop-blur-md"
         >
           <p className="text-[10px] font-semibold">Custom Web &amp; Software</p>
         </motion.div>

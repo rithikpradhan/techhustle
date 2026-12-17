@@ -23,7 +23,7 @@ export const NAV_LINKS = [
   { label: "Services", href: "/services", hasDropdown: true },
   { label: "Team", href: "/#team", hasDropdown: false },
   { label: "Use Cases", href: "/#about", hasDropdown: false },
-  { label: "Contact", href: "/#contact", hasDropdown: false },
+  { label: "Contact", href: "/contact", hasDropdown: false },
 ];
 
 export const SERVICE_PILLARS = [
