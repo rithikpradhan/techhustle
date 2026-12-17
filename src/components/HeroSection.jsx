@@ -20,29 +20,32 @@ function CenterWatermarkEmblem() {
       viewBox="0 0 600 600"
       fill="none"
       aria-hidden="true"
-      className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 opacity-[0.45] sm:h-[680px] sm:w-[680px]"
+      className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 opacity-[0.14] sm:h-[680px] sm:w-[680px]"
     >
-      {/* Layered geometric tech petals / architectural shields in subtle blush-orange */}
+      {/* Layered geometric tech petals / architectural shields echoing the reference emblem */}
       <path
         d="M300 58C395 148 430 278 395 430C362 470 332 496 300 520C268 496 238 470 205 430C170 278 205 148 300 58Z"
-        stroke="rgba(255, 90, 31, 0.2)"
-        strokeWidth="1.4"
-        fill="rgba(255, 138, 61, 0.06)"
+        stroke="white"
+        strokeWidth="1.5"
+        fill="white"
+        fillOpacity="0.06"
       />
       <path
         d="M115 162C225 182 292 276 296 476C230 456 172 414 132 345C98 286 94 220 115 162Z"
-        stroke="rgba(255, 90, 31, 0.16)"
-        strokeWidth="1.2"
-        fill="rgba(255, 138, 61, 0.04)"
+        stroke="white"
+        strokeWidth="1.3"
+        fill="white"
+        fillOpacity="0.04"
       />
       <path
         d="M485 162C375 182 308 276 304 476C370 456 428 414 468 345C502 286 506 220 485 162Z"
-        stroke="rgba(255, 90, 31, 0.16)"
-        strokeWidth="1.2"
-        fill="rgba(255, 138, 61, 0.04)"
+        stroke="white"
+        strokeWidth="1.3"
+        fill="white"
+        fillOpacity="0.04"
       />
-      <circle cx="300" cy="300" r="195" stroke="rgba(255, 90, 31, 0.16)" strokeWidth="0.9" strokeDasharray="4 8" />
-      <circle cx="300" cy="300" r="126" stroke="rgba(255, 90, 31, 0.14)" strokeWidth="0.8" />
+      <circle cx="300" cy="300" r="195" stroke="white" strokeWidth="0.9" strokeDasharray="4 8" />
+      <circle cx="300" cy="300" r="126" stroke="white" strokeWidth="0.8" opacity="0.7" />
     </svg>
   );
 }
@@ -86,36 +89,30 @@ export default function HeroSection({ onOpenEnquiry, onSelectService }) {
       id="top"
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setPointerOffset({ x: 0, y: 0 })}
-      className="relative flex min-h-[760px] lg:min-h-[820px] w-full flex-col justify-between overflow-hidden bg-[#fdfcfb]"
+      className="relative flex min-h-[760px] lg:min-h-[820px] w-full flex-col justify-between overflow-hidden"
       style={{
-        backgroundImage: [
-          "radial-gradient(58% 85% at 96% 58%, #f05d16 0%, #ff843a 34%, rgba(255, 168, 108, 0.48) 62%, rgba(253, 252, 251, 0) 90%)",
-          "radial-gradient(46% 56% at 88% 12%, rgba(255, 152, 82, 0.55) 0%, rgba(253, 252, 251, 0) 75%)",
-          "linear-gradient(90deg, #ffffff 0%, #fcfaf8 56%, #fff1e5 100%)",
-        ].join(", "),
+        background:
+          "radial-gradient(64% 58% at 50% 48%, #ffa726 0%, #f57c00 48%, #df5e00 84%, #c94e00 100%)",
       }}
     >
-      {/* Vertical fluted / ribbed glass slats refracting the white-to-orange backdrop */}
+      {/* Left & Right radiant spotlight glows behind flanking tech visuals */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
+        className="pointer-events-none absolute -left-24 top-1/2 h-[540px] w-[540px] -translate-y-1/2 rounded-full opacity-60 blur-3xl"
         style={{
-          backgroundImage:
-            "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.46) 0px, rgba(255, 255, 255, 0.06) 24px, rgba(130, 75, 42, 0.065) 52px, rgba(255, 255, 255, 0.48) 54px)",
+          background: "radial-gradient(circle, #ffc65c 0%, rgba(255,140,26,0) 70%)",
         }}
       />
-
-      {/* Subtle warm ambient bloom behind right device */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-1/2 h-[540px] w-[540px] -translate-y-1/2 rounded-full opacity-55 blur-3xl"
+        className="pointer-events-none absolute -right-24 top-1/2 h-[540px] w-[540px] -translate-y-1/2 rounded-full opacity-60 blur-3xl"
         style={{
-          background: "radial-gradient(circle, rgba(255, 120, 42, 0.34) 0%, rgba(255,140,64,0) 70%)",
+          background: "radial-gradient(circle, #ffc65c 0%, rgba(255,140,26,0) 70%)",
         }}
       />
 
       {/* Top Navigation */}
-      <HeaderNav lightHero onOpenEnquiry={onOpenEnquiry} onSelectService={onSelectService} />
+      <HeaderNav onOpenEnquiry={onOpenEnquiry} onSelectService={onSelectService} />
 
       {/* Center Subtle Tech Watermark (rotates & scales subtly on scroll) */}
       <motion.div
@@ -181,7 +178,7 @@ export default function HeroSection({ onOpenEnquiry, onSelectService }) {
           className="relative z-20 mx-auto flex max-w-2xl flex-col items-center text-center"
         >
 
-          <h1 className="text-[2.2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#141414] sm:text-[3.15rem] lg:text-[3.65rem]">
+          <h1 className="text-[2.2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-white drop-shadow-[0_6px_28px_rgba(140,48,0,0.28)] sm:text-[3.15rem] lg:text-[3.65rem]">
             {SITE_INFO.heroLines.map((line, idx) => (
               <span
                 key={line}
@@ -209,7 +206,7 @@ export default function HeroSection({ onOpenEnquiry, onSelectService }) {
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       style={{ transformOrigin: "0% 50%" }}
-                      className="relative block h-full w-full overflow-hidden rounded-xl border-l-[3px] border-[#ff5a1f] bg-gradient-to-r from-[#ff6a2b]/42 via-[#ff9452]/24 to-[#ffc499]/10"
+                      className="relative block h-full w-full overflow-hidden rounded-xl border-l-[3px] border-[#fbe6c2] bg-gradient-to-r from-white/24 via-white/12 to-transparent"
                     >
                       {!prefersReducedMotion && (
                         <motion.span
@@ -222,7 +219,7 @@ export default function HeroSection({ onOpenEnquiry, onSelectService }) {
                             repeatDelay: 2.6,
                             ease: "easeInOut",
                           }}
-                          className="absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+                          className="absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent"
                         />
                       )}
                     </motion.span>
@@ -237,12 +234,12 @@ export default function HeroSection({ onOpenEnquiry, onSelectService }) {
           <div className="order-3 mt-4 mb-12 md:order-2 md:mt-8 md:mb-0">
             <Link
               href="/services"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#ff5a1f] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_16px_38px_rgba(255,90,31,0.28)] transition hover:-translate-y-0.5 hover:bg-[#141414] hover:shadow-[0_16px_38px_rgba(20,20,20,0.22)]"
+              className="group inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#d95a00] shadow-[0_16px_38px_rgba(92,32,0,0.24)] transition hover:-translate-y-0.5 hover:bg-[#fbe6c2]"
             >
               <span>Explore Services</span>
               <span
                 aria-hidden="true"
-                className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#ff5a1f] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-[#ff5a1f] group-hover:text-white"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#ff5a1f]/12 text-[#ff5a1f] transition-transform duration-200 group-hover:translate-x-0.5"
               >
                 →
               </span>
